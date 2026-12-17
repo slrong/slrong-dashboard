@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { normalizeKeyword } from "@/lib/search";
 import { getSupabaseServerClient } from "@/lib/supabase";
 
 export interface Memo {
@@ -12,12 +13,19 @@ export interface Memo {
   updated_at: string;
 }
 
-export async function getMemos(): Promise<Memo[]> {
+export async function getMemos(query?: string): Promise<Memo[]> {
   const supabase = getSupabaseServerClient();
-  const { data, error } = await supabase
+  let request = supabase
     .from("memos")
     .select("*")
     .order("updated_at", { ascending: false });
+
+  const keyword = normalizeKeyword(query);
+  if (keyword) {
+    request = request.or(`title.ilike.%${keyword}%,content.ilike.%${keyword}%`);
+  }
+
+  const { data, error } = await request;
 
   if (error) throw error;
   return data ?? [];

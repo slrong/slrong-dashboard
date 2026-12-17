@@ -61,3 +61,13 @@ export async function deleteTodo(formData: FormData) {
   revalidatePath("/todos");
   revalidatePath("/");
 }
+
+/** 완료된 할 일을 한 번에 정리한다 */
+export async function clearCompletedTodos() {
+  const supabase = getSupabaseServerClient();
+  const { error } = await supabase.from("todos").delete().eq("is_done", true);
+
+  if (error) throw error;
+  revalidatePath("/todos");
+  revalidatePath("/");
+}

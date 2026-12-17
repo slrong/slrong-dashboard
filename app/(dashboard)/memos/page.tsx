@@ -82,7 +82,7 @@ export default async function MemosPage({
           />
         )
       ) : (
-        <ul className="grid gap-2 sm:grid-cols-2 sm:gap-3">
+        <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-3">
           {memos.map((memo) => (
             <li key={memo.id}>
               <Link
@@ -92,7 +92,7 @@ export default async function MemosPage({
                 <p className="truncate text-[15px] font-semibold">
                   {memo.title || "(제목 없음)"}
                 </p>
-                <p className="line-clamp-3 text-sm leading-relaxed whitespace-pre-line text-neutral-500 dark:text-neutral-400">
+                <p className="line-clamp-3 text-sm leading-relaxed whitespace-pre-line wrap-anywhere text-neutral-500 dark:text-neutral-400">
                   {memo.content || "내용 없음"}
                 </p>
                 <p className="mt-auto pt-1 text-[11px] text-neutral-400">

@@ -131,7 +131,7 @@ export default async function BoardPage({
           />
         )
       ) : (
-        <ul className="grid gap-2 sm:grid-cols-2 sm:gap-3">
+        <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-3">
           {posts.map((post) => (
             <li key={post.id}>
               <Link
@@ -147,8 +147,8 @@ export default async function BoardPage({
                     className="aspect-[16/9] w-full bg-neutral-100 object-cover dark:bg-neutral-800"
                   />
                 )}
-                <div className="flex flex-1 flex-col gap-1 p-4">
-                  <div className="flex items-center gap-2 text-[11px] text-neutral-400">
+                <div className="flex min-w-0 flex-1 flex-col gap-1 p-4">
+                  <div className="flex min-w-0 items-center gap-2 text-[11px] text-neutral-400">
                     <span className="truncate">{post.category}</span>
                     <span>·</span>
                     <span className="shrink-0">{formatRelativeTime(post.created_at)}</span>
@@ -157,7 +157,7 @@ export default async function BoardPage({
                     )}
                   </div>
                   <p className="truncate text-[15px] font-semibold">{post.title}</p>
-                  <p className="line-clamp-2 text-sm leading-relaxed whitespace-pre-line text-neutral-500 dark:text-neutral-400">
+                  <p className="line-clamp-2 text-sm leading-relaxed whitespace-pre-line wrap-anywhere text-neutral-500 dark:text-neutral-400">
                     {post.content}
                   </p>
                 </div>

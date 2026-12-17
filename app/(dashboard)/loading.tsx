@@ -14,7 +14,7 @@ export default function DashboardLoading() {
         ))}
       </div>
       <div className="h-16 rounded-2xl border border-neutral-200/90 bg-white dark:border-neutral-800 dark:bg-neutral-900" />
-      <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
         {[0, 1, 2, 3].map((index) => (
           <div
             key={index}

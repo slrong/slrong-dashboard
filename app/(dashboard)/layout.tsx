@@ -13,7 +13,7 @@ export default function DashboardLayout({
   const todayLabel = formatDateLabel(new Date());
 
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className="flex min-h-dvh w-full max-w-full flex-col overflow-x-clip">
       <header className="sticky top-0 z-20 border-b border-neutral-200 bg-white/85 pt-[env(safe-area-inset-top)] backdrop-blur-md dark:border-neutral-800 dark:bg-neutral-950/85">
         <div className="mx-auto flex w-full max-w-4xl items-center justify-between gap-3 px-4 py-2 sm:py-3">
           <Link href="/" className="flex min-w-0 items-center gap-2.5">
@@ -45,7 +45,7 @@ export default function DashboardLayout({
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-4xl flex-1 px-4 pt-4 pb-[calc(4.75rem_+_env(safe-area-inset-bottom))] sm:py-6 sm:pb-12">
+      <main className="mx-auto w-full max-w-4xl min-w-0 flex-1 px-4 pt-4 pb-[calc(4.75rem_+_env(safe-area-inset-bottom))] sm:py-6 sm:pb-12">
         {children}
       </main>
 

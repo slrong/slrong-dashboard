@@ -34,7 +34,7 @@ import {
 export const dynamic = "force-dynamic";
 
 const statCardClass =
-  "flex flex-col gap-0.5 rounded-2xl border border-neutral-200/90 bg-white p-3 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition active:scale-[0.99] hover:border-neutral-300 sm:p-4 dark:border-neutral-800 dark:bg-neutral-900 dark:hover:border-neutral-700";
+  "flex min-w-0 flex-col gap-0.5 rounded-2xl border border-neutral-200/90 bg-white p-3 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition active:scale-[0.99] hover:border-neutral-300 sm:p-4 dark:border-neutral-800 dark:bg-neutral-900 dark:hover:border-neutral-700";
 
 export default async function HomePage() {
   const now = new Date();
@@ -126,7 +126,7 @@ export default async function HomePage() {
         </form>
       </Card>
 
-      <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
         {/* 오늘 일정 */}
         {calendarConfigured && (
           <Card className="sm:col-span-2">
@@ -150,8 +150,8 @@ export default async function HomePage() {
                       <CalendarIcon className="h-4 w-4 text-neutral-400" />
                     </span>
                     <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-1.5">
-                        <span className="truncate text-sm font-medium">
+                      <div className="flex min-w-0 items-center gap-1.5">
+                        <span className="min-w-0 flex-1 truncate text-sm font-medium">
                           {event.title}
                         </span>
                         {dateKey(event.start) === today && <Badge tone="today">오늘</Badge>}
@@ -250,7 +250,7 @@ export default async function HomePage() {
               actionLabel="첫 글 쓰기"
             />
           ) : (
-            <ul className="mt-3 grid gap-2 sm:grid-cols-3">
+            <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
               {posts.slice(0, 3).map((post) => (
                 <li key={post.id}>
                   <Link
@@ -260,7 +260,7 @@ export default async function HomePage() {
                     <span className="text-[11px] text-neutral-400">{post.category}</span>
                     <p className="mt-0.5 truncate text-sm font-medium">{post.title}</p>
                     {post.content && (
-                      <p className="mt-0.5 line-clamp-2 text-xs leading-relaxed text-neutral-500 dark:text-neutral-400">
+                      <p className="mt-0.5 line-clamp-2 text-xs leading-relaxed whitespace-pre-line wrap-anywhere text-neutral-500 dark:text-neutral-400">
                         {post.content}
                       </p>
                     )}

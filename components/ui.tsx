@@ -5,8 +5,10 @@ export function cn(...values: Array<string | false | null | undefined>) {
   return values.filter(Boolean).join(" ");
 }
 
+// 카드가 grid/flex 자식으로 들어갈 때 내용의 최소 폭 때문에 트랙이 늘어나지 않도록
+// min-w-0을 기본값으로 둔다(모바일 좌우 스크롤 방지).
 export const cardClass =
-  "rounded-2xl border border-neutral-200/90 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:p-5 dark:border-neutral-800 dark:bg-neutral-900";
+  "min-w-0 rounded-2xl border border-neutral-200/90 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:p-5 dark:border-neutral-800 dark:bg-neutral-900";
 
 export const btnPrimary =
   "inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-neutral-900 px-4 text-sm font-semibold text-white transition active:scale-[0.98] hover:bg-neutral-700 disabled:opacity-50 dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-neutral-300";

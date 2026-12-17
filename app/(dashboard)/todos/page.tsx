@@ -181,7 +181,7 @@ export default async function TodosPage({
 
               <span
                 className={cn(
-                  "min-w-0 flex-1 py-3 text-[15px] leading-snug break-words",
+                  "min-w-0 flex-1 py-3 text-[15px] leading-snug wrap-anywhere",
                   todo.is_done
                     ? "text-neutral-400 line-through dark:text-neutral-500"
                     : "text-neutral-900 dark:text-neutral-100"

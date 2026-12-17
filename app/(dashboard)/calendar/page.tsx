@@ -136,8 +136,8 @@ export default async function CalendarPage({
                     key={event.key}
                     className="rounded-xl border border-neutral-100 px-3 py-2.5 dark:border-neutral-800"
                   >
-                    <div className="flex items-center gap-1.5">
-                      <span className="truncate text-sm font-medium">{event.title}</span>
+                    <div className="flex min-w-0 items-center gap-1.5">
+                      <span className="min-w-0 flex-1 truncate text-sm font-medium">{event.title}</span>
                       {dateKey(event.start) === today && <Badge tone="today">오늘</Badge>}
                     </div>
                     <p className="mt-0.5 text-xs text-neutral-500 dark:text-neutral-400">

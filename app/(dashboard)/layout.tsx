@@ -1,45 +1,55 @@
 import Link from "next/link";
 import { logoutAction } from "@/app/login/actions";
+import { DesktopNav, MobileTabBar } from "@/components/nav";
+import { SubmitButton } from "@/components/submit-button";
+import { LogoutIcon } from "@/components/icons";
+import { formatDateLabel } from "@/lib/format";
 
-const navItems = [
-  { href: "/", label: "홈" },
-  { href: "/todos", label: "할일" },
-  { href: "/memos", label: "메모" },
-  { href: "/board", label: "게시판" },
-  { href: "/calendar", label: "일정" },
-];
+export const dynamic = "force-dynamic";
 
 export default function DashboardLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const todayLabel = formatDateLabel(new Date());
+
   return (
-    <div className="flex min-h-screen flex-col">
-      <header className="sticky top-0 z-10 border-b border-neutral-200 bg-white/80 backdrop-blur dark:border-neutral-800 dark:bg-neutral-950/80">
-        <div className="mx-auto flex max-w-4xl items-center justify-between px-4 py-3">
-          <nav className="flex gap-4 text-sm">
-            {navItems.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="text-neutral-600 transition hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-neutral-50"
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
-          <form action={logoutAction}>
-            <button
-              type="submit"
-              className="text-sm text-neutral-400 transition hover:text-neutral-700 dark:hover:text-neutral-200"
+    <div className="flex min-h-dvh flex-col">
+      <header className="sticky top-0 z-20 border-b border-neutral-200 bg-white/85 pt-[env(safe-area-inset-top)] backdrop-blur-md dark:border-neutral-800 dark:bg-neutral-950/85">
+        <div className="mx-auto flex w-full max-w-4xl items-center justify-between gap-3 px-4 py-2 sm:py-3">
+          <Link href="/" className="flex min-w-0 items-center gap-2.5">
+            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-neutral-900 text-[13px] font-bold text-white dark:bg-white dark:text-neutral-950">
+              내
+            </span>
+            <span className="min-w-0">
+              <span className="block truncate text-[15px] font-semibold leading-tight tracking-tight">
+                내 대시보드
+              </span>
+              <span className="block truncate text-[11px] leading-tight text-neutral-500 dark:text-neutral-400">
+                {todayLabel}
+              </span>
+            </span>
+          </Link>
+
+          <DesktopNav />
+
+          <form action={logoutAction} className="flex items-center">
+            <SubmitButton
+              className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-xl text-sm text-neutral-400 transition active:scale-95 hover:bg-neutral-100 hover:text-neutral-700 sm:px-2.5 dark:hover:bg-neutral-800 dark:hover:text-neutral-200"
+              ariaLabel="로그아웃"
+              pendingText=""
             >
-              로그아웃
-            </button>
+              <LogoutIcon className="h-[18px] w-[18px] sm:h-4 sm:w-4" />
+              <span className="hidden sm:inline">로그아웃</span>
+            </SubmitButton>
           </form>
         </div>
       </header>
-      <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-6">
+
+      <main className="mx-auto w-full max-w-4xl flex-1 px-4 pt-4 pb-[calc(4.75rem_+_env(safe-area-inset-bottom))] sm:py-6 sm:pb-12">
         {children}
       </main>
+
+      <MobileTabBar />
     </div>
   );
 }

@@ -12,6 +12,11 @@
   --font-mono: var(--font-geist-mono);
 }
 
+/* 360~390px 폰에서도 여유가 생기는 아주 작은 화면용 브레이크포인트 */
+@theme {
+  --breakpoint-xs: 24rem;
+}
+
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
@@ -19,8 +24,45 @@
   }
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family:
+    var(--font-geist-sans),
+    -apple-system,
+    BlinkMacSystemFont,
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    "맑은 고딕",
+    system-ui,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
+  /* 모바일에서 페이지 전체가 흔들리며 스크롤되는 것을 막는다 */
+  overscroll-behavior-y: none;
+}
+
+/* 탭했을 때 회색 사각형이 번쩍이는 기본 효과 제거 */
+a,
+button,
+label,
+summary {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 가로 스크롤 탭(카테고리 칩 등)에서 스크롤바 숨김 */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }

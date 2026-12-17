@@ -25,5 +25,8 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!api/auth|_next/static|_next/image|favicon.ico).*)"],
+  // 로그인 전에 접근 가능해야 하는 경로(로그인, keepalive API)와 정적 자원은 제외한다.
+  matcher: [
+    "/((?!api/auth|api/keepalive|_next/static|_next/image|favicon.ico|manifest.webmanifest).*)",
+  ],
 };

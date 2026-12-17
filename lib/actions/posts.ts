@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { normalizeKeyword } from "@/lib/search";
 import { getSupabaseServerClient } from "@/lib/supabase";
 
 const BUCKET = "post-images";
@@ -33,19 +34,25 @@ async function signImages(paths: string[]): Promise<string[]> {
 }
 
 export async function getPosts(
-  category?: string
+  category?: string,
+  query?: string
 ): Promise<PostWithSignedImages[]> {
   const supabase = getSupabaseServerClient();
-  let query = supabase
+  let request = supabase
     .from("posts")
     .select("*")
     .order("created_at", { ascending: false });
 
   if (category && category !== "전체") {
-    query = query.eq("category", category);
+    request = request.eq("category", category);
   }
 
-  const { data, error } = await query;
+  const keyword = normalizeKeyword(query);
+  if (keyword) {
+    request = request.or(`title.ilike.%${keyword}%,content.ilike.%${keyword}%`);
+  }
+
+  const { data, error } = await request;
   if (error) throw error;
 
   const posts = data ?? [];
